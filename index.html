@@ -135,7 +135,7 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -161,7 +161,7 @@
     .arbol-caja {
       position: relative;
       z-index: 2;
-      width: clamp(200px, 52vw, 260px);
+      width: clamp(195px, 50vw, 255px);
       margin-bottom: -14px;
     }
 
@@ -188,9 +188,9 @@
     /* Gatito acostado junto al árbol */
     .gatito-acostado {
       position: absolute;
-      bottom: 58px;
-      left: clamp(8px, 5vw, 35px);
-      width: clamp(95px, 24vw, 120px);
+      bottom: 62px;
+      left: clamp(6px, 4vw, 30px);
+      width: clamp(90px, 23vw, 115px);
       z-index: 3;
       cursor: pointer;
       transition: transform 0.2s ease;
@@ -231,15 +231,16 @@
       transform: translateX(-50%) scale(1);
     }
 
-    /* Fila de 3 regalos interactivos */
+    /* Fila de 4 regalos interactivos adaptables */
     .regalos-fila {
       position: relative;
       z-index: 4;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: clamp(14px, 4vw, 26px);
+      gap: clamp(8px, 2.8vw, 20px);
       margin-top: 4px;
+      padding: 0 8px;
     }
 
     .regalo {
@@ -252,8 +253,9 @@
       animation: flotarRegalo 2.4s infinite ease-in-out;
     }
 
-    .regalo:nth-child(2) { animation-delay: 0.4s; }
-    .regalo:nth-child(3) { animation-delay: 0.8s; }
+    .regalo:nth-child(2) { animation-delay: 0.3s; }
+    .regalo:nth-child(3) { animation-delay: 0.6s; }
+    .regalo:nth-child(4) { animation-delay: 0.9s; }
 
     .regalo:hover {
       transform: translateY(-6px) scale(1.06);
@@ -265,8 +267,8 @@
     }
 
     .tapa {
-      width: 68px;
-      height: 15px;
+      width: clamp(56px, 15vw, 66px);
+      height: 14px;
       border-radius: 4px;
       position: relative;
       z-index: 2;
@@ -279,8 +281,8 @@
     }
 
     .caja {
-      width: 60px;
-      height: 48px;
+      width: clamp(50px, 13.5vw, 58px);
+      height: 45px;
       border-radius: 0 0 6px 6px;
       position: relative;
       margin-top: -1px;
@@ -293,13 +295,13 @@
       top: 0;
       bottom: 0;
       left: 50%;
-      width: 11px;
+      width: 10px;
       transform: translateX(-50%);
     }
 
     .mono {
-      width: 26px;
-      height: 11px;
+      width: 24px;
+      height: 10px;
       position: relative;
       margin-bottom: -2px;
       z-index: 3;
@@ -308,8 +310,8 @@
     .mono::before, .mono::after {
       content: '';
       position: absolute;
-      width: 13px;
-      height: 11px;
+      width: 12px;
+      height: 10px;
       border-radius: 50% 50% 0 50%;
       border: 3px solid;
     }
@@ -317,30 +319,37 @@
     .mono::before { left: 0; transform: rotate(-15deg); }
     .mono::after { right: 0; border-radius: 50% 50% 50% 0; transform: rotate(15deg); }
 
+    /* Colores de los 4 regalos */
     .regalo-1 .tapa, .regalo-1 .caja { background: #e63946; }
     .regalo-1 .cinta-v { background: #ffd166; }
     .regalo-1 .mono::before, .regalo-1 .mono::after { border-color: #ffd166; }
 
     .regalo-2 .tapa, .regalo-2 .caja { background: #4cc9f0; }
-    .regalo-2 .caja { height: 54px; }
+    .regalo-2 .caja { height: 50px; }
     .regalo-2 .cinta-v { background: #ffffff; }
     .regalo-2 .mono::before, .regalo-2 .mono::after { border-color: #ffffff; }
 
     .regalo-3 .tapa, .regalo-3 .caja { background: #9b5de5; }
+    .regalo-3 .caja { height: 48px; }
     .regalo-3 .cinta-v { background: #ffd166; }
     .regalo-3 .mono::before, .regalo-3 .mono::after { border-color: #ffd166; }
 
+    /* 4.º regalo: dorado especial para el cupón de helado */
+    .regalo-4 .tapa, .regalo-4 .caja { background: linear-gradient(135deg, #ffd166, #f77f00); }
+    .regalo-4 .cinta-v { background: #ffffff; }
+    .regalo-4 .mono::before, .regalo-4 .mono::after { border-color: #ffffff; }
+
     .etiqueta-toque {
       margin-top: 5px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: #1e293b;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 2px 7px;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 2px 6px;
       border-radius: 8px;
     }
 
-    /* Ventana emergente para mostrar el mensaje de cada regalo */
+    /* Ventana emergente para mostrar el mensaje o cupón */
     .modal-fondo {
       position: fixed;
       inset: 0;
@@ -374,21 +383,50 @@
       transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
+    /* Estilo especial cuando se abre el cupón del helado */
+    .tarjeta-mensaje.modo-cupon {
+      background: linear-gradient(145deg, #fff8e7, #ffe8b3);
+      color: #1e243b;
+      border: 3px dashed #f77f00;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 209, 102, 0.5);
+    }
+
+    .tarjeta-mensaje.modo-cupon .texto-modal {
+      color: #1e243b;
+    }
+
+    .sello-cupon {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #d62828;
+      border: 2px solid #d62828;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 1.2rem;
+    }
+
+    .tarjeta-mensaje.modo-cupon .sello-cupon {
+      display: inline-block;
+    }
+
     .modal-fondo.visible .tarjeta-mensaje {
       transform: scale(1);
     }
 
     .icono-modal {
-      font-size: 2.6rem;
+      font-size: 2.8rem;
       margin-bottom: 0.6rem;
     }
 
     .texto-modal {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: #ffffff;
       line-height: 1.45;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.2rem;
     }
 
     .btn-cerrar {
@@ -415,7 +453,7 @@
 
   <header class="encabezado">
     <h1>✨ ¡Feliz Navidad Daniela Reina! ✨</h1>
-    <p>Abre los regalos o toca el cielo para lanzar luces y copos</p>
+    <p>Abre los 4 regalos o toca el cielo para lanzar luces y copos</p>
   </header>
 
   <main class="escena">
@@ -469,8 +507,9 @@
       </svg>
     </div>
 
-    <!-- LOS 3 REGALOS CON TUS MENSAJES -->
+    <!-- LOS 4 REGALOS -->
     <div class="regalos-fila">
+      <!-- Regalo 1 -->
       <div class="regalo regalo-1" data-icono="🎄" data-mensaje="¡Feliz Navidad Daniela Reina! Que esta noche esté llena de paz, luz y momentos muy bonitos.">
         <div class="mono"></div>
         <div class="tapa"><div class="cinta-v"></div></div>
@@ -478,6 +517,7 @@
         <span class="etiqueta-toque">Ábreme</span>
       </div>
 
+      <!-- Regalo 2 -->
       <div class="regalo regalo-2" data-icono="❤️" data-mensaje="Te quiero mucho. Gracias por estar en mi vida y hacer cada día más especial.">
         <div class="mono"></div>
         <div class="tapa"><div class="cinta-v"></div></div>
@@ -485,11 +525,20 @@
         <span class="etiqueta-toque">Ábreme</span>
       </div>
 
+      <!-- Regalo 3 -->
       <div class="regalo regalo-3" data-icono="🌟" data-mensaje="Estoy muy orgulloso de ti y de todo el esfuerzo que pones cada día. ¡Eres la mejor, te admiro muchísimo!">
         <div class="mono"></div>
         <div class="tapa"><div class="cinta-v"></div></div>
         <div class="caja"><div class="cinta-v"></div></div>
         <span class="etiqueta-toque">Ábreme</span>
+      </div>
+
+      <!-- Regalo 4: Cupón por un helado -->
+      <div class="regalo regalo-4" data-cupon="true" data-icono="🍨" data-mensaje="🎟️ CUPÓN NAVIDEÑO 🎟️<br>Válido por un delicioso helado del sabor que tú elijas, cuando quieras.">
+        <div class="mono"></div>
+        <div class="tapa"><div class="cinta-v"></div></div>
+        <div class="caja"><div class="cinta-v"></div></div>
+        <span class="etiqueta-toque">Sorpresa</span>
       </div>
     </div>
 
@@ -498,9 +547,11 @@
 
   <!-- Ventana emergente al abrir un regalo -->
   <div class="modal-fondo" id="modal">
-    <div class="tarjeta-mensaje">
+    <div class="tarjeta-mensaje" id="tarjetaModal">
       <div class="icono-modal" id="iconoModal">🎁</div>
       <p class="texto-modal" id="textoModal"></p>
+      <div class="sello-cupon">Válido para Daniela Reina ✨</div>
+      <br />
       <button class="btn-cerrar" id="btnCerrar">Guardar regalo</button>
     </div>
   </div>
@@ -542,9 +593,10 @@
       }, 2400);
     });
 
-    // 4. Interacción con los 3 regalos
+    // 4. Interacción con los 4 regalos
     const regalos = document.querySelectorAll('.regalo');
     const modal = document.getElementById('modal');
+    const tarjetaModal = document.getElementById('tarjetaModal');
     const iconoModal = document.getElementById('iconoModal');
     const textoModal = document.getElementById('textoModal');
     const btnCerrar = document.getElementById('btnCerrar');
@@ -555,8 +607,18 @@
         regalo.classList.add('abierto');
         const rect = regalo.getBoundingClientRect();
         crearChispasNieve(rect.left + rect.width / 2, rect.top);
+
+        // Cambia el estilo a cupón si es el 4.º regalo
+        if (regalo.dataset.cupon === 'true') {
+          tarjetaModal.classList.add('modo-cupon');
+          btnCerrar.textContent = '¡Canjear pronto!';
+        } else {
+          tarjetaModal.classList.remove('modo-cupon');
+          btnCerrar.textContent = 'Guardar regalo';
+        }
+
         iconoModal.textContent = regalo.dataset.icono;
-        textoModal.textContent = regalo.dataset.mensaje;
+        textoModal.innerHTML = regalo.dataset.mensaje;
         modal.classList.add('visible');
       });
     });
@@ -669,7 +731,6 @@
         ctx.save();
         ctx.globalAlpha = Math.max(0, this.alpha);
         if (this.esCopo) {
-          // Dibuja un copo de nieve en asterisco
           ctx.translate(this.x, this.y);
           ctx.rotate(this.rotacion);
           ctx.strokeStyle = this.color;
@@ -698,14 +759,12 @@
       }
     }
 
-    // Fuegos artificiales automáticos suaves cada 2.8 segundos
     setInterval(() => {
       if (document.visibilityState === 'visible' && !modal.classList.contains('visible')) {
         cohetes.push(new Cohete());
       }
     }, 2800);
 
-    // Al tocar el cielo o fondo: lanza un cohete Y suelta copos de nieve donde tocaste
     window.addEventListener('pointerdown', (e) => {
       if (modal.classList.contains('visible')) return;
       crearChispasNieve(e.clientX, e.clientY);
