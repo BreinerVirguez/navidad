@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Navidad Daniela Reina!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b3b2b 0%, #0d1f17 55%, #07110d 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Guirnalda de luces navideñas arriba */
+    .guirnalda {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 8px 0;
+      z-index: 3;
+      position: relative;
+    }
+
+    .guirnalda::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-bottom: 2px solid #2d4a3e;
+      border-radius: 50%;
+    }
+
+    .bombillo {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      animation: brillarLuz 1.4s infinite alternate ease-in-out;
+    }
+
+    .bombillo::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 6px;
+      height: 5px;
+      background: #334155;
+      border-radius: 2px;
+    }
+
+    .bombillo:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 0 12px #ff4d6d; animation-delay: 0s; }
+    .bombillo:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 12px #ffd166; animation-delay: 0.35s; }
+    .bombillo:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 0 12px #06d6a0; animation-delay: 0.7s; }
+    .bombillo:nth-child(4n+4) { background: #4cc9f0; box-shadow: 0 0 12px #4cc9f0; animation-delay: 1.05s; }
+
+    @keyframes brillarLuz {
+      0% { opacity: 0.35; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Nieve cayendo */
+    .nieve-contenedor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .copo {
+      position: absolute;
+      top: -10px;
+      background: #ffffff;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: caerNieve linear infinite;
+    }
+
+    @keyframes caerNieve {
+      0% { transform: translateY(-10px) translateX(0); }
+      50% { transform: translateY(50dvh) translateX(15px); }
+      100% { transform: translateY(105dvh) translateX(-10px); }
+    }
+
+    /* Título superior */
+    .encabezado {
+      text-align: center;
+      z-index: 2;
+      padding: 0.5rem 1rem 0;
+      max-width: 95%;
+    }
+
+    .encabezado h1 {
+      font-size: clamp(1.45rem, 5.5vw, 2.5rem);
+      color: #ffd166;
+      text-shadow: 0 0 16px rgba(255, 209, 102, 0.5);
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .encabezado p {
+      font-size: clamp(0.85rem, 3vw, 1rem);
+      color: #cbd5e1;
+      margin-top: 0.35rem;
+    }
+
+    /* Escena central: Árbol, Gatito y Regalos */
+    .escena {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1;
+      padding-bottom: 1.8rem;
+    }
+
+    /* Suelo nevado */
+    .suelo-nieve {
+      position: absolute;
+      bottom: 0;
+      left: -10%;
+      right: -10%;
+      height: 115px;
+      background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 100%);
+      border-radius: 50% 50% 0 0 / 35px 35px 0 0;
+      z-index: 1;
+      box-shadow: 0 -6px 25px rgba(255, 255, 255, 0.15);
+    }
+
+    /* Árbol de Navidad SVG */
+    .arbol-caja {
+      position: relative;
+      z-index: 2;
+      width: clamp(200px, 52vw, 260px);
+      margin-bottom: -14px;
+    }
+
+    .estrella-arbol {
+      transform-origin: 100px 22px;
+      animation: latidoEstrella 1.6s infinite alternate ease-in-out;
+    }
+
+    @keyframes latidoEstrella {
+      0% { transform: scale(0.95); filter: drop-shadow(0 0 6px #ffd166); }
+      100% { transform: scale(1.1); filter: drop-shadow(0 0 16px #ffd166); }
+    }
+
+    .luz-arbol {
+      animation: parpadeoArbol 1.2s infinite alternate;
+    }
+    .luz-arbol:nth-child(odd) { animation-delay: 0.6s; }
+
+    @keyframes parpadeoArbol {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    /* Gatito acostado junto al árbol */
+    .gatito-acostado {
+      position: absolute;
+      bottom: 58px;
+      left: clamp(8px, 5vw, 35px);
+      width: clamp(95px, 24vw, 120px);
+      z-index: 3;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .gatito-acostado:active {
+      transform: scale(1.08);
+    }
+
+    .cola-gato {
+      transform-origin: 82px 58px;
+      animation: moverCola 2.2s infinite alternate ease-in-out;
+    }
+
+    @keyframes moverCola {
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(10deg); }
+    }
+
+    .ronroneo {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      background: #ffffff;
+      color: #0d1f17;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+      transition: transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .gatito-acostado.activo .ronroneo {
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Fila de 3 regalos interactivos */
+    .regalos-fila {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(14px, 4vw, 26px);
+      margin-top: 4px;
+    }
+
+    .regalo {
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      user-select: none;
+      animation: flotarRegalo 2.4s infinite ease-in-out;
+    }
+
+    .regalo:nth-child(2) { animation-delay: 0.4s; }
+    .regalo:nth-child(3) { animation-delay: 0.8s; }
+
+    .regalo:hover {
+      transform: translateY(-6px) scale(1.06);
+    }
+
+    @keyframes flotarRegalo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .tapa {
+      width: 68px;
+      height: 15px;
+      border-radius: 4px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .regalo.abierto .tapa {
+      transform: translateY(-14px) rotate(-12deg);
+    }
+
+    .caja {
+      width: 60px;
+      height: 48px;
+      border-radius: 0 0 6px 6px;
+      position: relative;
+      margin-top: -1px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    /* Cintas y moños */
+    .cinta-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 11px;
+      transform: translateX(-50%);
+    }
+
+    .mono {
+      width: 26px;
+      height: 11px;
+      position: relative;
+      margin-bottom: -2px;
+      z-index: 3;
+    }
+
+    .mono::before, .mono::after {
+      content: '';
+      position: absolute;
+      width: 13px;
+      height: 11px;
+      border-radius: 50% 50% 0 50%;
+      border: 3px solid;
+    }
+
+    .mono::before { left: 0; transform: rotate(-15deg); }
+    .mono::after { right: 0; border-radius: 50% 50% 50% 0; transform: rotate(15deg); }
+
+    /* Colores de cada regalo */
+    .regalo-1 .tapa, .regalo-1 .caja { background: #e63946; }
+    .regalo-1 .cinta-v { background: #ffd166; }
+    .regalo-1 .mono::before, .regalo-1 .mono::after { border-color: #ffd166; }
+
+    .regalo-2 .tapa, .regalo-2 .caja { background: #4cc9f0; }
+    .regalo-2 .caja { height: 54px; }
+    .regalo-2 .cinta-v { background: #ffffff; }
+    .regalo-2 .mono::before, .regalo-2 .mono::after { border-color: #ffffff; }
+
+    .regalo-3 .tapa, .regalo-3 .caja { background: #9b5de5; }
+    .regalo-3 .cinta-v { background: #ffd166; }
+    .regalo-3 .mono::before, .regalo-3 .mono::after { border-color: #ffd166; }
+
+    .etiqueta-toque {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2px 7px;
+      border-radius: 8px;
+    }
+
+    /* Ventana emergente para mostrar el mensaje de cada regalo */
+    .modal-fondo {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 12, 9, 0.78);
+      backdrop-filter: blur(5px);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-fondo.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tarjeta-mensaje {
+      background: linear-gradient(145deg, #163024, #0c1c15);
+      border: 2px solid #ffd166;
+      border-radius: 22px;
+      padding: 2rem 1.6rem;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(255, 209, 102, 0.25);
+      transform: scale(0.85);
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-fondo.visible .tarjeta-mensaje {
+      transform: scale(1);
+    }
+
+    .icono-modal {
+      font-size: 2.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .texto-modal {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.45;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-cerrar {
+      background: linear-gradient(135deg, #ffd166 0%, #ff9f1c 100%);
+      color: #0d1f17;
+      border: none;
+      padding: 0.65rem 1.6rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Guirnalda superior de luces -->
+  <div class="guirnalda" id="guirnalda"></div>
+
+  <!-- Nieve cayendo -->
+  <div class="nieve-contenedor" id="nieve"></div>
+
+  <header class="encabezado">
+    <h1>✨ ¡Feliz Navidad Daniela Reina! ✨</h1>
+    <p>Toca cada regalo debajo del árbol para abrir tu sorpresa</p>
+  </header>
+
+  <main class="escena">
+    <!-- ÁRBOL DE NAVIDAD CON LUCES -->
+    <div class="arbol-caja">
+      <svg viewBox="0 0 200 230" width="100%" height="100%">
+        <!-- Tronco -->
+        <rect x="86" y="185" width="28" height="32" rx="3" fill="#5c3a21"/>
+        <!-- Capas del pino -->
+        <polygon points="100,82 32,188 168,188" fill="#1b4332"/>
+        <polygon points="100,52 44,142 156,142" fill="#2d6a4f"/>
+        <polygon points="100,26 58,96 142,96" fill="#40916c"/>
+        <!-- Estrella en la punta -->
+        <polygon class="estrella-arbol" points="100,4 105,16 118,16 108,24 112,36 100,29 88,36 92,24 82,16 95,16" fill="#ffd166"/>
+        <!-- Esferas y luces en el árbol -->
+        <circle class="luz-arbol" cx="100" cy="56" r="4.5" fill="#ff4d6d"/>
+        <circle class="luz-arbol" cx="84" cy="76" r="4.5" fill="#ffd166"/>
+        <circle class="luz-arbol" cx="116" cy="78" r="4.5" fill="#4cc9f0"/>
+        <circle class="luz-arbol" cx="72" cy="112" r="5" fill="#ff4d6d"/>
+        <circle class="luz-arbol" cx="102" cy="105" r="5" fill="#06d6a0"/>
+        <circle class="luz-arbol" cx="128" cy="116" r="5" fill="#ffd166"/>
+        <circle class="luz-arbol" cx="86" cy="130" r="4.5" fill="#c77dff"/>
+        <circle class="luz-arbol" cx="58" cy="158" r="5.5" fill="#ffd166"/>
+        <circle class="luz-arbol" cx="92" cy="152" r="5.5" fill="#4cc9f0"/>
+        <circle class="luz-arbol" cx="122" cy="160" r="5.5" fill="#ff4d6d"/>
+        <circle class="luz-arbol" cx="144" cy="172" r="5" fill="#06d6a0"/>
+        <circle class="luz-arbol" cx="72" cy="175" r="5" fill="#c77dff"/>
+      </svg>
+    </div>
+
+    <!-- GATITO ACOSTADO JUNTO AL ÁRBOL -->
+    <div class="gatito-acostado" id="gatito" title="Acariciar gatito">
+      <span class="ronroneo">Prrr... 🎄🐾</span>
+      <svg viewBox="0 0 130 85" width="100%" height="100%">
+        <!-- Cola enroscada -->
+        <path class="cola-gato" d="M 85 62 Q 116 62 114 44 Q 112 34 102 38" fill="none" stroke="#8c8279" stroke-width="8" stroke-linecap="round"/>
+        <!-- Cuerpo acostado (blanco) -->
+        <ellipse cx="64" cy="58" rx="34" ry="18" fill="#f8fafc"/>
+        <!-- Mancha gris pardo en el lomo -->
+        <ellipse cx="68" cy="52" rx="18" ry="11" fill="#9c9186"/>
+        <!-- Patitas delanteras cruzadas -->
+        <ellipse cx="26" cy="68" rx="11" ry="5.5" fill="#ffffff"/>
+        <ellipse cx="38" cy="70" rx="10" ry="5" fill="#f1f5f9"/>
+        <!-- Orejas -->
+        <polygon points="22,36 18,16 36,28" fill="#8c8279"/>
+        <polygon points="56,36 60,16 42,28" fill="#8c8279"/>
+        <polygon points="24,33 21,21 33,29" fill="#f4acb7"/>
+        <polygon points="54,33 57,21 45,29" fill="#f4acb7"/>
+        <!-- Cabeza -->
+        <ellipse cx="39" cy="42" rx="22" ry="18" fill="#8c8279"/>
+        <!-- Rayitas en la frente -->
+        <line x1="34" y1="26" x2="34" y2="32" stroke="#524b45" stroke-width="2" stroke-linecap="round"/>
+        <line x1="39" y1="25" x2="39" y2="33" stroke="#524b45" stroke-width="2" stroke-linecap="round"/>
+        <line x1="44" y1="26" x2="44" y2="32" stroke="#524b45" stroke-width="2" stroke-linecap="round"/>
+        <!-- Hocico y mejillas blancas -->
+        <path d="M 18 45 Q 30 42 39 36 Q 48 42 60 45 Q 57 59 39 60 Q 21 59 18 45 Z" fill="#f8fafc"/>
+        <!-- Gorrito navideño pequeño -->
+        <polygon points="31,25 41,7 49,25" fill="#e63946"/>
+        <rect x="29" y="23" width="22" height="4.5" rx="2" fill="#ffffff"/>
+        <circle cx="41" cy="6" r="3.5" fill="#ffffff"/>
+        <!-- Ojitos cerrados descansando -->
+        <path d="M 27 42 Q 31 45 35 42" fill="none" stroke="#1e243b" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 43 42 Q 47 45 51 42" fill="none" stroke="#1e243b" stroke-width="2" stroke-linecap="round"/>
+        <!-- Naricita rosada -->
+        <polygon points="37,46 41,46 39,49" fill="#ff8fa3"/>
+      </svg>
+    </div>
+
+    <!-- LOS 3 REGALOS CON TUS MENSAJES -->
+    <div class="regalos-fila">
+      <!-- Regalo 1 -->
+      <div class="regalo regalo-1" data-icono="🎄" data-mensaje="¡Feliz Navidad Daniela Reina! Que esta noche esté llena de paz, luz y momentos muy bonitos.">
+        <div class="mono"></div>
+        <div class="tapa"><div class="cinta-v"></div></div>
+        <div class="caja"><div class="cinta-v"></div></div>
+        <span class="etiqueta-toque">Ábreme</span>
+      </div>
+
+      <!-- Regalo 2 -->
+      <div class="regalo regalo-2" data-icono="❤️" data-mensaje="Te quiero mucho. Gracias por estar en mi vida y hacer cada día más especial.">
+        <div class="mono"></div>
+        <div class="tapa"><div class="cinta-v"></div></div>
+        <div class="caja"><div class="cinta-v"></div></div>
+        <span class="etiqueta-toque">Ábreme</span>
+      </div>
+
+      <!-- Regalo 3 -->
+      <div class="regalo regalo-3" data-icono="🌟" data-mensaje="Estoy muy orgulloso de ti y de todo el esfuerzo que pones cada día. ¡Sigue brillando!">
+        <div class="mono"></div>
+        <div class="tapa"><div class="cinta-v"></div></div>
+        <div class="caja"><div class="cinta-v"></div></div>
+        <span class="etiqueta-toque">Ábreme</span>
+      </div>
+    </div>
+
+    <div class="suelo-nieve"></div>
+  </main>
+
+  <!-- Ventana emergente al abrir un regalo -->
+  <div class="modal-fondo" id="modal">
+    <div class="tarjeta-mensaje">
+      <div class="icono-modal" id="iconoModal">🎁</div>
+      <p class="texto-modal" id="textoModal"></p>
+      <button class="btn-cerrar" id="btnCerrar">Guardar regalo</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Generar bombillos en la guirnalda superior según el ancho de pantalla
+    const guirnalda = document.getElementById('guirnalda');
+    const cantidadLuces = Math.floor(window.innerWidth / 28);
+    for (let i = 0; i < cantidadLuces; i++) {
+      const foco = document.createElement('div');
+      foco.className = 'bombillo';
+      guirnalda.appendChild(foco);
+    }
+
+    // 2. Generar copos de nieve suaves
+    const nieve = document.getElementById('nieve');
+    for (let i = 0; i < 45; i++) {
+      const copo = document.createElement('div');
+      copo.className = 'copo';
+      const size = Math.random() * 4 + 2;
+      copo.style.width = `${size}px`;
+      copo.style.height = `${size}px`;
+      copo.style.left = `${Math.random() * 100}%`;
+      copo.style.animationDuration = `${Math.random() * 5 + 5}s`;
+      copo.style.animationDelay = `${Math.random() * 5}s`;
+      nieve.appendChild(copo);
+    }
+
+    // 3. Interacción con el gatito acostado
+    const gatito = document.getElementById('gatito');
+    gatito.addEventListener('click', () => {
+      gatito.classList.add('activo');
+      clearTimeout(gatito.timer);
+      gatito.timer = setTimeout(() => {
+        gatito.classList.remove('activo');
+      }, 2000);
+    });
+
+    // 4. Interacción al tocar cada regalo
+    const regalos = document.querySelectorAll('.regalo');
+    const modal = document.getElementById('modal');
+    const iconoModal = document.getElementById('iconoModal');
+    const textoModal = document.getElementById('textoModal');
+    const btnCerrar = document.getElementById('btnCerrar');
+
+    regalos.forEach((regalo) => {
+      regalo.addEventListener('click', () => {
+        regalo.classList.add('abierto');
+        iconoModal.textContent = regalo.dataset.icono;
+        textoModal.textContent = regalo.dataset.mensaje;
+        modal.classList.add('visible');
+      });
+    });
+
+    btnCerrar.addEventListener('click', () => {
+      modal.classList.remove('visible');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('visible');
+      }
+    });
+  </script>
+</body>
+</html>
